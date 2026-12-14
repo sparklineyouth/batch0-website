@@ -6,7 +6,7 @@ function fixture() {
   const row = record => ({ record, hash: 'read-only-snapshot-hash' });
   const modules = Array.from({ length: 10 }, (_, i) => row({ id: i === 1 ? FIELD_GUIDE : `module-${i}`, cohort_id: FALL, week: Math.max(1,i), position:i+1, title:`Module ${i}`, summary:'2026-09-14–2026-09-20' }));
   return {
-    cohorts: [row({ id: WINTER, name:'Winter 2026', starts_on:'2026-12-14', ends_on:'2027-02-12', status:'upcoming' })],
+    cohorts: [row({ id: WINTER, name:'Winter 2026', starts_on:'2027-01-04', ends_on:'2027-03-05', status:'upcoming' })],
     modules,
     lessons: Array.from({ length: 50 }, (_, i) => row({ id:`lesson-${i}`, module_id:modules[i%10].record.id, title:`Lesson ${i}`, position:Math.floor(i/10)+1, description:'September 14–November 13. By November 13, I want a project.', video_url:null, video_path:null, duration_seconds:null, materials:[{ title:'Workbook', path:'course-launch/fall-2026/week-01-workbook.pdf' },{ title:'CSV', path:'course-launch/fall-2026/funnel.csv' }] })),
     resources: [...Array.from({ length: 36 }, (_, i) => row({ id:`resource-${i}`, cohort_id:FALL, title:`Resource ${i}`, category:'templates', storage_path:'course-launch/fall-2026/week-01-workbook.pdf', pre_cohort:i===0, description:'Publisher link checked 2026-09-14.' })), row({ id:'global', cohort_id:null, title:'Global resource' })],
@@ -35,20 +35,21 @@ test('new identities are stable, unique, and scoped to Winter', () => {
   assert(result.lessons.every(l=>parents.has(l.module_id)));
 });
 
-test('dates span year boundary and calendar windows cover entire nine-week cohort', () => {
+test('calendar windows cover the entire nine-week January–March Winter cohort', () => {
   assert.equal(windows.length,9);
-  assert.deepEqual(windows[0],{week:1,start:'2026-12-14',end:'2026-12-20'});
-  assert.deepEqual(windows[2],{week:3,start:'2026-12-28',end:'2027-01-03'});
-  assert.deepEqual(windows[8],{week:9,start:'2027-02-08',end:'2027-02-12'});
+  assert.deepEqual(windows[0],{week:1,start:'2027-01-04',end:'2027-01-10'});
+  assert.deepEqual(windows[2],{week:3,start:'2027-01-18',end:'2027-01-24'});
+  assert.deepEqual(windows[8],{week:9,start:'2027-03-01',end:'2027-03-05'});
   for(let i=1;i<windows.length;i++) assert.equal(Date.parse(windows[i].start)-Date.parse(windows[i-1].end),86400000);
-  assert.equal(adaptText('2026-11-09–2026-11-13'),'2027-02-08–2027-02-12');
+  assert.equal(adaptText('2026-11-09–2026-11-13'),'2027-03-01–2027-03-05');
+  assert.equal(adaptText('2026-09-14–2026-09-20'),'2027-01-04–2027-01-10');
 });
 
 test('workbook links and stated completion dates cannot send Winter students to Fall', () => {
   const result=prepareRows(fixture());
   const text=adaptText('September 14–November 13, 2026. By November 13. /dashboard/course/lesson-1',result.idMap);
   assert(!text.includes('November') && !text.includes('September'));
-  assert(text.includes('December 14, 2026–February 12, 2027'));
+  assert(text.includes('January 4–March 5, 2027'));
   assert(text.includes(`/dashboard/course/${result.idMap['lesson-1']}`));
   assert(result.lessons.every(l=>l.materials[0].path.startsWith('course-launch/winter-2026/')));
   assert(result.lessons.every(l=>l.materials[1].path==='course-launch/fall-2026/funnel.csv'));

@@ -26,11 +26,11 @@ export const metadata = {
 const WINTER: CohortOption = {
   id: "winter",
   name: "Winter 2026",
-  dates: "Dec 14, 2026 – Feb 12, 2027",
+  dates: "Jan 4 – Mar 5, 2027",
   weeks: 9,
   priceLabel: "$150.99",
   lateEntry: false,
-  deadlineLabel: "Applications close Dec 12",
+  deadlineLabel: "Applications close Jan 2",
   catchUpPlan: null,
   capacity: 24,
 };

@@ -1,4 +1,4 @@
-# Migrations 0093–0111 (October 2026)
+# Migrations 0093–0112 (October–December 2026)
 
 **Fastest:** `npm run db:migrate -- --apply` (SETUP.md §2). It runs exactly the
 files below that the database is missing, in order, each in one transaction
@@ -120,6 +120,12 @@ check-ins, in-app files, discussions and the old recorder at once:
    settlement for that student can deadlock with it. **If 0103 ever runs
    again after 0111, run 0111 again**: 0103 re-creates the old locks
    (0111's verify query notices).
+12. **Before 8 p.m. ET on December 14, 2026: 0112.** Data only: Winter moves
+   from December 14 – February 12 to January 4 – March 5, 2027 (cohort dates,
+   application close, future events, assignments, and dates written in
+   Winter text). Refuses any Winter calendar other than the December one and
+   does nothing once Winter already reads January 4 – March 5. Read back and
+   remaining manual steps: `docs/winter-move-2027-01.md`.
 
 - **Safe to re-run.** Every file is idempotent (`if not exists`,
   `create or replace`, `drop policy if exists`, guarded data moves). Running
@@ -228,6 +234,7 @@ check-ins, in-app files, discussions and the old recorder at once:
 | 0109 | `0109_intro_requests_server_writes.sql` | Investor intro requests lose their client write policies and table write privileges (an investor's own JWT could file requests past the five-waiting cap, or set their row back to `requested` or on to `wired`); writes go through server actions. Reads are unchanged except `admin_notes`, which only the service role reads now. Changes no rows. |
 | 0110 | `0110_chat_threads.sql` | Chat threads and #help's questions: `chat_messages.thread_root_id` (one level, a reply's root always in its own channel by a `(thread_root_id, channel_id)` foreign key, readable by the channel's readers for Realtime), `chat_threads` (live reply count, #help's open/answered state with an accepted answer that must be a live reply in that thread, the thread's one Support help request, the course item a question is about), `chat_thread_events` (append-only audit of every question transition, written by trigger), and `chat_thread_follows` (who hears about replies). Deleting the accepted answer reopens its question in the same statement. Thread replies are left out of channel summaries and unread counts (two 0101 functions replaced, bodies otherwise unchanged). New tables are service role only. Changes no existing data. See `docs/chat.md`. |
 | 0111 | `0111_hardening.sql` | `admin_move_student_cohort()` re-created with its profile lock taken FOR NO KEY UPDATE instead of FOR UPDATE: two moves of one student still run one at a time, but foreign key checks on that profile (any insert that references the student) no longer wait for a move. It also locks the destination cohort before the enrollment and the application, as the checkout and settlement functions do (0080, 0081), so a Stripe settlement for that student can't deadlock with a move. Otherwise 0103's function unchanged; changes no data. |
+| 0112 | `0112_winter_starts_january.sql` | Winter 2026 slides three weeks to January 4 – March 5, 2027: `cohorts` dates, application close and late entry (an early Active goes back to Upcoming); Winter events not yet held (the two Wednesday holiday office hours go back to Thursday); Winter assignment open and due times; and dates written in Winter event, kickoff, module, lesson, resource and assignment text. Changes no Fall row and no event already held. See `docs/winter-move-2027-01.md`. |
 
 ## Verify
 
@@ -401,6 +408,11 @@ select exists (select 1 from pg_proc
                where oid = to_regprocedure('public.admin_move_student_cohort(uuid, uuid, uuid)')
                  and prosrc like '%from public.profiles where id = p_user_id for no key update;%'
                  and prosrc like '%from public.cohorts where id = p_to_cohort_id for update;%') as ok;
+
+-- 0112
+select not exists (select 1 from public.cohorts
+                   where id = 'e3db019a-e723-4614-a5a1-1c2868883f42'
+                     and starts_on = date '2026-12-14') as ok;
 ```
 
 Background for each change: `docs/assignments.md`, `docs/google-drive.md`,

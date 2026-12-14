@@ -178,6 +178,10 @@ where permissions @> array['ai_usage.view']::text[];`,
                where oid = to_regprocedure('public.admin_move_student_cohort(uuid, uuid, uuid)')
                  and prosrc like '%from public.profiles where id = p_user_id for no key update;%'
                  and prosrc like '%from public.cohorts where id = p_to_cohort_id for update;%') as ok;`,
+  // Winter no longer starts December 14 (moved, or no Winter row to move).
+  "0112": `select not exists (select 1 from public.cohorts
+                   where id = 'e3db019a-e723-4614-a5a1-1c2868883f42'
+                     and starts_on = date '2026-12-14') as ok;`,
 };
 
 /**

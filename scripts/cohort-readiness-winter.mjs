@@ -10,10 +10,15 @@ export const FALL = '6350c6ac-70f0-4f53-93d5-c99e397185a9';
 export const WINTER = 'e3db019a-e723-4614-a5a1-1c2868883f42';
 export const FIELD_GUIDE = '482372ab-2d80-4dcc-b966-3e762114064a';
 const DAY = 86400000;
+// Winter moved from Dec 14 – Feb 12 to Jan 4 – Mar 5, 2027 (migration 0112,
+// docs/winter-move-2027-01.md). Fall's Sep 14 – Nov 13 maps onto it by 112 days.
+export const STARTS_ON = '2027-01-04';
+export const ENDS_ON = '2027-03-05';
+const FALL_TO_WINTER_DAYS = 112;
 export const windows = Array.from({ length: 9 }, (_, i) => ({
   week: i + 1,
-  start: new Date(Date.parse('2026-12-14') + i * 7 * DAY).toISOString().slice(0, 10),
-  end: new Date(Math.min(Date.parse('2027-02-12'), Date.parse('2026-12-14') + (i * 7 + 6) * DAY)).toISOString().slice(0, 10),
+  start: new Date(Date.parse(STARTS_ON) + i * 7 * DAY).toISOString().slice(0, 10),
+  end: new Date(Math.min(Date.parse(ENDS_ON), Date.parse(STARTS_ON) + (i * 7 + 6) * DAY)).toISOString().slice(0, 10),
 }));
 
 export function winterId(table, sourceId) {
@@ -29,14 +34,14 @@ export function winterId(table, sourceId) {
 export function adaptText(text, idMap = {}) {
   if (text == null) return text;
   let out = text
-    .replaceAll('September 14–November 13, 2026', 'December 14, 2026–February 12, 2027')
-    .replaceAll('September 14–November 13', 'December 14, 2026–February 12, 2027')
-    .replaceAll('November 13', 'February 12, 2027')
+    .replaceAll('September 14–November 13, 2026', 'January 4–March 5, 2027')
+    .replaceAll('September 14–November 13', 'January 4–March 5, 2027')
+    .replaceAll('November 13', 'March 5, 2027')
     .replaceAll('Fall 2026', 'Winter 2026')
     .replaceAll('Prepared September 14, 2026', 'Adapted for Winter 2026');
   // Curriculum date windows only; historical publisher checks are not passed here.
   out = out.replace(/2026-(?:09|10|11)-\d{2}/g, value => {
-    const shifted = Date.parse(value) + 91 * DAY;
+    const shifted = Date.parse(value) + FALL_TO_WINTER_DAYS * DAY;
     return new Date(shifted).toISOString().slice(0, 10);
   });
   for (const [before, after] of Object.entries(idMap)) out = out.replaceAll(before, after);
@@ -47,8 +52,8 @@ function pick(row, fields) { return Object.fromEntries(fields.filter(k => k in r
 export function prepareRows(snapshot) {
   const records = name => snapshot[name].map(x => x.record);
   const target = records('cohorts').find(x => x.id === WINTER);
-  assert.equal(target?.starts_on, '2026-12-14', 'Winter start changed; review schedule before preparing');
-  assert.equal(target.ends_on, '2027-02-12', 'Winter end changed; review schedule before preparing');
+  assert.equal(target?.starts_on, STARTS_ON, 'Winter start changed; review schedule before preparing');
+  assert.equal(target.ends_on, ENDS_ON, 'Winter end changed; review schedule before preparing');
   assert.equal(target.status, 'upcoming');
   for (const name of ['modules', 'resources']) assert(!records(name).some(x => x.cohort_id === WINTER), `Winter ${name} already exist; use a fresh reconciliation plan`);
   const sourceModules = records('modules').filter(x => x.cohort_id === FALL);
