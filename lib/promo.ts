@@ -44,7 +44,7 @@ export const PROMO_PERCENT = 10;
  * summarising the page, which can only repeat a claim the page actually makes.
  *
  * Deliberately not built from cohort rows. The fall and winter cohorts are the
- * two that exist (Fall 2026 and Winter 2026, Dec 14 → Feb 12), and a label
+ * two that exist (Fall 2026 and Winter 2026, Jan 4 → Mar 5, 2027), and a label
  * assembled from whichever row `getSiteConfig` happens to pick would name just
  * one of them — which would be narrower than the offer really is.
  */
