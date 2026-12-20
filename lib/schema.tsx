@@ -21,6 +21,12 @@ import React from "react";
 // to use this host or the graph fragments won't merge.
 export const SITE = "https://batch0.org";
 
+// The homepage's title tag, and the og:title and twitter:title that have to
+// agree with it. One definition because it was written out three times in
+// app/layout.tsx alone, and app/page.tsx now needs it too when no promotion is
+// running — a fourth copy is how one of them drifts.
+export const HOME_TITLE = "Startup Accelerator for High Schoolers — batch0";
+
 // Stable node ids. These are fragment URIs, not routes — they exist so that
 // `{ "@id": ORG_ID }` anywhere on the site points at the one org node
 // defined in the root layout.

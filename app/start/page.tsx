@@ -6,6 +6,7 @@ import { ApplyCta } from "@/components/apply-cta";
 import { StarterKitShare } from "@/components/starter-kit-share";
 import { getPublicSiteConfig } from "@/lib/site-config";
 import { JsonLd, SITE, ORG_ID, breadcrumbJsonLd } from "@/lib/schema";
+import { socialMeta } from "@/lib/social-meta";
 
 export const revalidate = 3600;
 
@@ -13,17 +14,13 @@ export const metadata: Metadata = {
   title: "Free Founder Starter Kit for High Schoolers — batch0",
   description: "Turn a startup idea into a test: five practical exercises, customer interview questions, an MVP plan, and a free founder worksheet. No signup needed.",
   alternates: { canonical: "/start" },
-  openGraph: {
+  ...socialMeta({
     title: "An idea is a start. Here’s your next move.",
     description: "Five practical startup exercises and a free founder worksheet. No signup needed.",
     url: `${SITE}/start`,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free founder starter kit · batch0",
-    description: "Five exercises to turn an idea into a test. No signup needed.",
-  },
+    twitterTitle: "Free founder starter kit · batch0",
+    twitterDescription: "Five exercises to turn an idea into a test. No signup needed.",
+  }),
 };
 
 const steps = [

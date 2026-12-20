@@ -22,23 +22,21 @@ import { getCountryFromHeaders, getRegionalPrice } from "@/lib/pricing";
 import { getApplicationForm } from "@/lib/application-questions";
 import { getScholarshipInterestQuestions } from "@/lib/scholarships";
 import { listPriceCents, promoPriceCents } from "@/lib/promo";
+import { socialMeta } from "@/lib/social-meta";
+import { SITE } from "@/lib/schema";
 
 export const metadata = {
   title: "Apply · batch0",
   description:
     "Apply to batch0 — the live, online startup accelerator for high schoolers. Free to apply; tuition charged only if accepted. Rolling review.",
-  openGraph: {
+  ...socialMeta({
     title: "Apply to batch0",
     description:
       "Four build sprints, a company of your own, and a live demo day. Free to apply; tuition charged only if accepted. Rolling review.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Apply to batch0",
-    description:
+    url: `${SITE}/apply`,
+    twitterDescription:
       "Four build sprints, a company of your own, and a live demo day. Free to apply; tuition charged only if accepted.",
-  },
+  }),
   // Application is gated and the form mutates server state — keep search
   // engines out even though middleware also redirects unauthed crawlers.
   robots: { index: false, follow: false },

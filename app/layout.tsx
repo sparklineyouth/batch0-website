@@ -10,6 +10,7 @@ import {
   FOUNDERS,
   STUDENT_AUDIENCE,
   JsonLd,
+  HOME_TITLE,
 } from "@/lib/schema";
 import { AUTH_FLAG_SCRIPT } from "@/lib/auth-flag";
 import { SaleBanner } from "@/components/sale-banner";
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
   // itself, and which only affects the one route that actually ranks for
   // "batch0" instead of every route that inherits this default. See
   // lib/promo.ts.
-  title: "Startup Accelerator for High Schoolers — batch0",
+  title: HOME_TITLE,
   // Deliberately date-free. The earlier version of this string hardcoded the
   // cohort dates "mirroring" FALLBACK_COHORT, and drifted twice — production
   // spent weeks telling Google "Cohort 1 runs Jul 30–Sep 13" while the page
@@ -93,7 +94,7 @@ export const metadata: Metadata = {
     "Sparkline Youth",
   ],
   openGraph: {
-    title: "Startup Accelerator for High Schoolers — batch0",
+    title: HOME_TITLE,
     description:
       "A live, online startup program for high schoolers. Customer research, a first version and a staff-hosted showcase. Free to apply, no equity taken.",
     url: SITE,
@@ -104,7 +105,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Startup Accelerator for High Schoolers — batch0",
+    title: HOME_TITLE,
     description:
       "A live, online startup program for high schoolers. Customer research, a first version and a staff-hosted showcase. Free to apply, no equity taken.",
   },

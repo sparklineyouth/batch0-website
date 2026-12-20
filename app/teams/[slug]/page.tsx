@@ -8,6 +8,8 @@ import { isTeamSlug } from "@/lib/team";
 import { Card } from "@/components/ui/card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { FounderPassBadge } from "@/components/founder-pass-badge";
+import { socialMeta } from "@/lib/social-meta";
+import { SITE } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,11 +41,16 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: `${team.name} · batch0`,
     description: desc,
-    openGraph: {
+    ...socialMeta({
       title: team.name,
       description: desc,
-      images: team.logo_url && team.logo_status === "approved" ? [team.logo_url] : [],
-    },
+      url: `${SITE}/teams/${team.slug}`,
+      // An unapproved or absent logo falls through to the route's own
+      // opengraph image rather than shipping an empty `images: []`, which
+      // suppresses the card picture altogether.
+      images:
+        team.logo_url && team.logo_status === "approved" ? [team.logo_url] : undefined,
+    }),
   };
 }
 
