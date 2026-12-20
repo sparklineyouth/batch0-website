@@ -26,6 +26,8 @@ The isolated database and checkout suites test paid-event/refund behavior. A rea
 
 ## Winter welcome and confirmed timetable
 
+> **Superseded December 14, 2026.** Winter now runs January 4–March 5, 2027: every date below moved three weeks later, and the two Wednesday holiday office hours went back to Thursday. See `docs/winter-move-2027-01.md`. The rest of this section is kept as the September record.
+
 Winter kickoff was published and read back on September 26, 2026 through the validated Batch0 content operation. It links the Winter welcome lesson `bcf89114-9539-5251-bb3c-0431e52f611e`, the course, pre-cohort resources, and the public Winter calendar. After founder confirmation, the release owner published and verified 19 Winter events and updated the kickoff to link to the actual first event. All 15 existing Fall events were unchanged.
 
 The confirmed schedule is nine Monday workshops, 8–9 p.m. Eastern; nine office-hour sessions, ordinarily Thursday 8–8:30 p.m. Eastern; and Demo Day on February 12, 2027, 8–9 p.m. Eastern. Holiday office hours move from December 24 and 31 to Wednesday, December 23 and 30, at the same time. These are published live events, separate from the nine weekly workbook windows.

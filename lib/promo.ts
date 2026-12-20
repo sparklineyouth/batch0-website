@@ -21,13 +21,15 @@
  * module, the sale banner's seed label, and two schema literals — which is how
  * a site ends up advertising two different deadlines.
  *
- * This is an EARLY-BIRD deadline, not the application deadline. Winter 2026
- * applications close on December 12 at 6:59 PM EST; the discount stops five
- * days earlier, so the sale is its own reason to apply now rather than a
- * restatement of the deadline already on the page. The ordering is the part
- * that matters and the part a test pins: a promo running PAST the application
- * close would advertise 10% off to people who can no longer apply, which is
- * worse than advertising nothing.
+ * This is an EARLY-BIRD deadline, not the application deadline, and it is the
+ * part of this module most likely to go stale: migration 0112 slid Winter 2026
+ * to January 4 - March 5, 2027 and moved its application close from December 12
+ * to JANUARY 2, 2027 at 6:59 PM EST (#361), while this constant stayed where it
+ * was. The ordering is what matters and what a test pins: a promo running PAST
+ * the application close would advertise 10% off to people who can no longer
+ * apply, which is worse than advertising nothing. December 7 is safely inside
+ * the January window, but it is also in the PAST, so the promotion is dormant
+ * until this date is re-aimed - which is a pricing decision, not a merge.
  *
  * Written with an explicit offset rather than a bare date: "until Dec 7" to a
  * U.S. audience means the end of that evening, and a plain `2026-12-08T00:00Z`
@@ -52,7 +54,8 @@ export const PROMO_PERCENT = 10;
  * which was true while both were being sold; Fall 2026 ended on November 13,
  * so carrying that wording forward would advertise a discount on a cohort that
  * has already graduated — the kind of claim that is still sitting in a search
- * snippet weeks later.
+ * snippet weeks later. Winter 2026 now runs January 4 to March 5, 2027: the
+ * cohort moved (#361), the label did not need to.
  *
  * Still deliberately not built from cohort rows, even now that it names
  * exactly one. This is a declaration of what we chose to discount, not a

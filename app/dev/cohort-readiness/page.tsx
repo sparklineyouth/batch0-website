@@ -27,8 +27,8 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const START = "2026-12-14";
-const END = "2027-02-12";
+const START = "2027-01-04";
+const END = "2027-03-05";
 const NOW = new Date("2026-10-17T16:00:00Z");
 const FALL = "00000000-0000-4000-8000-0000000000a1";
 const WINTER = "00000000-0000-4000-8000-0000000000a2";
@@ -99,7 +99,7 @@ function base(id: string, name: string): ReadinessInput {
       ends_on: END,
       capacity: 24,
       price_cents: 13000,
-      applications_close_at: "2026-12-12T23:59:00Z",
+      applications_close_at: "2027-01-02T23:59:00Z",
       enrolled: 6,
     },
     modules: mods,
