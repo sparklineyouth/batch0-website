@@ -11,7 +11,8 @@
 // static generation, so it must not reach for a database or an environment.
 
 /**
- * End of the promotion — 11:59:59 PM Eastern on December 7, 2026.
+ * End of the promotion — 6:59 PM Eastern on January 2, 2027, the minute
+ * Winter 2026 applications close.
  *
  * THE ONE DATE. Every deadline string, countdown, title tag, meta description
  * and `priceValidUntil` on the site is derived from this constant (see `PROMO`
@@ -21,23 +22,27 @@
  * module, the sale banner's seed label, and two schema literals — which is how
  * a site ends up advertising two different deadlines.
  *
- * This is an EARLY-BIRD deadline, not the application deadline, and it is the
- * part of this module most likely to go stale: migration 0112 slid Winter 2026
- * to January 4 - March 5, 2027 and moved its application close from December 12
- * to JANUARY 2, 2027 at 6:59 PM EST (#361), while this constant stayed where it
- * was. The ordering is what matters and what a test pins: a promo running PAST
- * the application close would advertise 10% off to people who can no longer
- * apply, which is worse than advertising nothing. December 7 is safely inside
- * the January window, but it is also in the PAST, so the promotion is dormant
- * until this date is re-aimed - which is a pricing decision, not a merge.
+ * This run ends exactly when applications do. The date was December 7 while
+ * Winter started December 14 and applications closed December 12 — an
+ * early-bird five days ahead of the close. Migration 0112 then slid the cohort
+ * to January 4 - March 5, 2027 and the close to January 2 (#361), which left
+ * the discount expiring three weeks before anyone had to decide; it now runs
+ * the full window instead.
  *
- * Written with an explicit offset rather than a bare date: "until Dec 7" to a
- * U.S. audience means the end of that evening, and a plain `2026-12-08T00:00Z`
- * would cut the offer off at 7 PM Eastern on the 7th, killing the last night
- * of a deadline-driven push. -05:00 is correct for December 7 — U.S. DST ended
- * on November 1, 2026, so Eastern is EST here, not EDT.
+ * THE TIME OF DAY IS THE APPLICATION CLOSE, 6:59 PM, not the 11:59 PM a sale
+ * deadline would otherwise take. Those five hours are the whole reason the
+ * ordering test exists: a promo outliving the close advertises 10% off to
+ * people who can no longer apply, which is worse than advertising nothing. The
+ * test allows equality, and this is that case — so if the close moves again,
+ * this constant moves with it or the test fails, which is the point.
+ *
+ * Written with an explicit offset rather than a bare date, so the cutoff can't
+ * drift by a timezone: a plain `2027-01-02T18:59Z` would cut the offer off at
+ * 1:59 PM Eastern, losing the last afternoon of a deadline-driven push.
+ * -05:00 is correct for January 2 — U.S. DST does not resume until March 2027,
+ * so Eastern is EST here, not EDT.
  */
-export const PROMO_ENDS_AT = "2026-12-07T23:59:59-05:00";
+export const PROMO_ENDS_AT = "2027-01-02T18:59:00-05:00";
 
 /** Percentage off the list price. Display only — see the note in `Promo`. */
 export const PROMO_PERCENT = 10;
@@ -432,7 +437,7 @@ export function promoTitle(promo: Promo): string {
  * the offer is live.
  */
 export function promoMetaDescription(promo: Promo, salePrice: string, listPrice: string): string {
-  // "10% off until December 7:" when there's a deadline, "10% off:" for an
+  // "10% off until January 2:" when there's a deadline, "10% off:" for an
   // open-ended admin promo — the colon and prices stay put either way.
   const lead = promo.longDeadline
     ? `${promo.percent}% off until ${promo.longDeadline}`
@@ -506,7 +511,7 @@ export function promoSentence(
   salePrice: string,
   listPrice: string,
 ): string {
-  // The year comes from `promo.validUntil` ("2026-12-07"), never from the seed
+  // The year comes from `promo.validUntil` ("2027-01-02"), never from the seed
   // constant: an admin can set a deadline in a different year at
   // /admin/pricing, and reading PROMO_ENDS_AT here would have printed the
   // seed's year beside their date.

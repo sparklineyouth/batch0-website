@@ -421,7 +421,7 @@ test("the promo deadline does not outlive the winter application deadline", () =
   // Moved from 2026-12-12 by migration 0112, which slid the cohort to
   // January 4 - March 5, 2027 (#361). Hardcoded because the real value
   // lives in cohorts.applications_close_at, which this module must not read.
-  const WINTER_APPLICATIONS_CLOSE = "2027-01-02T18:59:59-05:00";
+  const WINTER_APPLICATIONS_CLOSE = "2027-01-02T18:59:00-05:00";
   assert.ok(
     new Date(PROMO_ENDS_AT).getTime() <=
       new Date(WINTER_APPLICATIONS_CLOSE).getTime(),
