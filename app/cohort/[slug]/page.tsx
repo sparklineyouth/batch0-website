@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import { socialMeta } from "@/lib/social-meta";
+import { SITE } from "@/lib/schema";
 
 // One lookup shared by generateMetadata and the page body — React cache()
 // dedupes it within the request, so a view costs one round trip instead of
@@ -33,12 +35,13 @@ export async function generateMetadata(
     description:
       (cohort as any).landing_subhead ||
       `Projects built in ${cohort.name} at batch0.`,
-    openGraph: {
+    ...socialMeta({
       title: (cohort as any).landing_headline ?? cohort.name,
       description:
         (cohort as any).landing_subhead ||
         `Projects built in ${cohort.name} at batch0.`,
-    },
+      url: `${SITE}/cohort/${cohort.slug}`,
+    }),
   };
 }
 
