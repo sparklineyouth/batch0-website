@@ -6,6 +6,7 @@ import { PostRow, CategoryNav } from "@/components/post-row";
 import { getAllPostsMeta } from "@/lib/blog";
 import { CATEGORIES, categoryPath } from "@/lib/blog-shared";
 import { SITE, ORG_ID } from "@/lib/schema";
+import { socialMeta } from "@/lib/social-meta";
 
 export const metadata = {
   title: "Startup Guides for High Schoolers — batch0",
@@ -13,13 +14,12 @@ export const metadata = {
   description:
     "Practical guides for high-school founders: validate an idea, interview customers, build an MVP with no code, price it, get users, and pitch at demo day.",
   alternates: { canonical: "/blog" },
-  openGraph: {
+  ...socialMeta({
     title: "Startup Guides for High Schoolers — batch0 Blog",
     description:
       "Practical guides and essays for high-school founders: validate an idea, run customer interviews, build an MVP, price it, and pitch it.",
     url: `${SITE}/blog`,
-    type: "website",
-  },
+  }),
 };
 
 // The index lists every published post. Nothing on it is per-visitor, so it

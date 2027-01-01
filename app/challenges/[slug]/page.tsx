@@ -15,6 +15,8 @@ import {
   KIND_LABELS,
 } from "@/lib/challenges";
 import { EventView } from "./event-view";
+import { socialMeta } from "@/lib/social-meta";
+import { SITE } from "@/lib/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -33,11 +35,12 @@ export async function generateMetadata(props: {
     // Shareable (OG) but unindexed: the /challenges index carries the SEO and
     // an ended challenge shouldn't linger in results.
     robots: { index: false, follow: true },
-    openGraph: {
+    ...socialMeta({
       title: c.title,
       description,
+      url: `${SITE}/challenges/${c.slug}`,
       ...(c.coverImageUrl ? { images: [{ url: c.coverImageUrl }] } : {}),
-    },
+    }),
   };
 }
 

@@ -28,7 +28,8 @@ import {
   saleOfferFields,
   PROMO_SCOPE,
 } from "@/lib/promo";
-import { SITE, ORG_ID, JsonLd } from "@/lib/schema";
+import { SITE, ORG_ID, JsonLd, HOME_TITLE } from "@/lib/schema";
+import { socialMeta } from "@/lib/social-meta";
 import { getFeaturedPosts, getAllPostsMeta } from "@/lib/blog";
 import {
   getActiveChallenge,
@@ -70,12 +71,15 @@ export async function generateMetadata(): Promise<Metadata> {
         config.derived.listPriceLabel,
       )
     : metaDescription(config);
+  // The card title tracks the promotion: while a sale runs, the unfurl and
+  // the title tag say the same thing, and outside one they both fall back to
+  // HOME_TITLE rather than to whatever Next would infer.
+  const title = promo ? promoTitle(promo) : HOME_TITLE;
   return {
-    ...(promo ? { title: promoTitle(promo) } : {}),
+    ...(promo ? { title } : {}),
     description,
     alternates: { canonical: "/" },
-    openGraph: { description },
-    twitter: { description },
+    ...socialMeta({ title, description, url: SITE }),
   };
 }
 

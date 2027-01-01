@@ -5,6 +5,8 @@ import { Card } from "@/components/ui/card";
 import { LocalTime } from "@/components/ui/local-time";
 import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { socialMeta } from "@/lib/social-meta";
+import { SITE } from "@/lib/schema";
 
 // One lookup shared by generateMetadata and the page body — React cache()
 // dedupes it within the request, so a certificate view costs one round trip
@@ -30,11 +32,17 @@ export async function generateMetadata(
   const cert = await getCertByCode(params.code);
   if (!cert) return { title: "Certificate · batch0" };
   const user = Array.isArray(cert.user) ? cert.user[0] : cert.user;
+  const name = user?.full_name ?? "Graduate";
+  const title = `${name} · batch0 certificate`;
   return {
-    title: `${user?.full_name ?? "Graduate"} · batch0 certificate`,
-    openGraph: {
+    title,
+    description: `${name} completed the batch0 accelerator. Verify certificate ${params.code}.`,
+    ...socialMeta({
+      title,
+      description: `${name} completed the batch0 accelerator. Verify certificate ${params.code}.`,
+      url: `${SITE}/verify/${params.code}`,
       images: [`/verify/${params.code}/og`],
-    },
+    }),
   };
 }
 
