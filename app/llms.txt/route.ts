@@ -74,6 +74,12 @@ export async function GET() {
 
   push("# batch0");
   push("");
+  // Tuition is interpolated, never written out. This summary once said "$130"
+  // while the cohort row had moved to $150.99 — an assistant quoting a tuition
+  // we do not charge, directly above a "Current offer" section computing a
+  // discount off the real price. `basePriceLabel` is the non-regional price
+  // BEFORE any promotion, so the summary states list and the offer section
+  // below states the sale; the two must not both state the sale.
   push(
     "> batch0 is a live, online startup accelerator for U.S. high schoolers " +
       `(ages 13–18). Students build a real company across four one-week ` +
